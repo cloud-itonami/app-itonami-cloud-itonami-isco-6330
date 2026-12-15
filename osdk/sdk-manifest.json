@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-633-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6330",
+  "ontologySha256": "1c10b51fe1396d85c0025b00eb19d20531fd1801f753eb115d44e91dfbf6b9a6",
+  "ontologyMetadataSha256": "2e3b64e0da78c5c716e52797b5d5929056e552a17e056b43873cf14440f88cb3",
+  "sdkTreeSha256": "64e1e04a12a9931226449c383c4eb0ccc2d178ec8c189598e5c8515cc37c2449",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "de5e2d7a3aa759cc565e68422d135e1f1c7fbe514e15cf74177191f7f2e359ba"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9ac57f2e1a3d6633735ea38c90e23a3cd615db19d0444d58ed7f6d023db02cf1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f658723407d3f9d48307b4d0ee93506e2329e3af876e5edb222422f9f18e21f4"
+    },
+    {
+      "path": "sdk/ontology/actions/assignLaborerToTask.ts",
+      "sha256": "c9724b34f43dd73af7ed6662ca9e6a88207aaafb47671aec86230dbcc72d0e18"
+    },
+    {
+      "path": "sdk/ontology/actions/logConditionCheckIn.ts",
+      "sha256": "5f485be17fded2c75f8b22b8d7a8bdecfb72f6ab52ae29149073c295aefde637"
+    },
+    {
+      "path": "sdk/ontology/actions/logGovernorDecision.ts",
+      "sha256": "cd4911d44277ddbc3d56fbe03c72b39c8fc62f70f47dbd64e0c0c69951b4e66d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordProcurementOrder.ts",
+      "sha256": "13c91e3675f6e3781af586f3ea70ea342312a9f550782e7192d5451873e50547"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleFeeding.ts",
+      "sha256": "d06ba9d5bc529919bc84f27ccacd68d191e17e437d8d62daa371314326053eb0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "33514f859f17f0d49d57ce7e626c923df457fffb28e6230f2f0a8dfa4e470296"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6a3a8594250debea1ab9e2272391340de8e297a69c1fd52a0aa45b750969aa0d"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmPlot.ts",
+      "sha256": "702f1892e2a01a3bad52aacc92995fa5db7e54fd42068caa7072f3db64af1b1e"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmTaskRecord.ts",
+      "sha256": "798fd19dedf1ea84d612d0a125413eb19ffbdd4ca2bdc609435a4b8d208519c7"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecisionLog.ts",
+      "sha256": "4ad193672c275f172ec46044f36fda83cb6be7740d540bb34400275a35617612"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseholdLaborer.ts",
+      "sha256": "d831652b2f2c469f77529d4e84abe44b36d58c92649f9948276337d96f988d73"
+    },
+    {
+      "path": "sdk/ontology/objects/LivestockHerd.ts",
+      "sha256": "411201e4ffc9a0e14d9be992f804a1acefd647429d72191ba209e126913800e3"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcurementOrder.ts",
+      "sha256": "8a061ffddcd3f01be824e8a7f42e50c8347efd1e0253d2ec5cc241a265872121"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

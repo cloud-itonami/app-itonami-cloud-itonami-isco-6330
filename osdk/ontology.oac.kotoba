@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6330
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mixedfarmisco6330.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6330")
+  (:iri-base "https://itonami.cloud/ns/mixedfarm-isco-6330#")
+
+  (class :mixedfarm-isco-6330/FarmPlot
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/plotId)
+    (:required [:mixedfarm-isco-6330/plotId :mixedfarm-isco-6330/plotName :mixedfarm-isco-6330/areaHectares :mixedfarm-isco-6330/soilType :mixedfarm-isco-6330/lastConditionCheck :mixedfarm-isco-6330/isActive])
+    (:invariant "No planting or harvest-timing agronomic decision may be finalized without governor approval; the robot may only log condition-check-ins and")
+    (:meaning "governor-gated-plot-management"))
+
+  (class :mixedfarm-isco-6330/LivestockHerd
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/herdId)
+    (:required [:mixedfarm-isco-6330/herdId :mixedfarm-isco-6330/herdType :mixedfarm-isco-6330/headCount :mixedfarm-isco-6330/lastFeedingRecord :mixedfarm-isco-6330/welfareCheckDue :mixedfarm-isco-6330/isQuarantined :mixedfarm-isco-6330/orderId])
+    (:invariant "No animal-treatment, welfare, or breeding decision may be recorded or executed by the farm-logistics robot; such decisions remain with the f")
+    (:meaning "animal-welfare-guardian"))
+
+  (class :mixedfarm-isco-6330/FarmTaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/taskId)
+    (:required [:mixedfarm-isco-6330/taskId :mixedfarm-isco-6330/taskCategory :mixedfarm-isco-6330/scheduledDate :mixedfarm-isco-6330/completedDate :mixedfarm-isco-6330/assignedLaborer :mixedfarm-isco-6330/isGovernorApproved :mixedfarm-isco-6330/plotId :mixedfarm-isco-6330/herdId :mixedfarm-isco-6330/laborerId :mixedfarm-isco-6330/decisionId])
+    (:invariant "The robot may propose and schedule household labor tasks but may never override the farmer's own judgment about their household's crops or l")
+    (:meaning "task-assignment-coordinator"))
+
+  (class :mixedfarm-isco-6330/ProcurementOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/orderId)
+    (:required [:mixedfarm-isco-6330/orderId :mixedfarm-isco-6330/itemCategory :mixedfarm-isco-6330/quantity :mixedfarm-isco-6330/estimatedCost :mixedfarm-isco-6330/orderDate :mixedfarm-isco-6330/isFulfilled])
+    (:invariant "Procurement orders for seeds, feed, and tools are coordinated and logged by the robot but require farmer confirmation before fulfillment.")
+    (:meaning "supply-chain-logistics"))
+
+  (class :mixedfarm-isco-6330/HouseholdLaborer
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/laborerId)
+    (:required [:mixedfarm-isco-6330/laborerId :mixedfarm-isco-6330/laborerName :mixedfarm-isco-6330/roleDescription :mixedfarm-isco-6330/availabilityHoursPerDay :mixedfarm-isco-6330/lastTaskDate :mixedfarm-isco-6330/isPrimaryLaborer])
+    (:invariant "All governor decisions are recorded in an append-only audit ledger; no decision log entry may be modified or deleted after recording.")
+    (:meaning "immutable-decision-record"))
+
+  (class :mixedfarm-isco-6330/GovernorDecisionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:mixedfarm-isco-6330/DomainGovernedArtifact])
+    (:primary-key :mixedfarm-isco-6330/decisionId)
+    (:required [:mixedfarm-isco-6330/decisionId :mixedfarm-isco-6330/decisionType :mixedfarm-isco-6330/targetRecordId :mixedfarm-isco-6330/decisionTimestamp :mixedfarm-isco-6330/rationale :mixedfarm-isco-6330/isFinal])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit entry recording governor approvals, rejections, or escalations on farm records."))
+
+  (relation :mixedfarm-isco-6330/plotHasTaskRecords
+    (:from :mixedfarm-isco-6330/FarmPlot)
+    (:to :mixedfarm-isco-6330/FarmTaskRecord)
+    (:foreign-key :mixedfarm-isco-6330/plotId))
+
+  (relation :mixedfarm-isco-6330/herdHasTaskRecords
+    (:from :mixedfarm-isco-6330/LivestockHerd)
+    (:to :mixedfarm-isco-6330/FarmTaskRecord)
+    (:foreign-key :mixedfarm-isco-6330/herdId))
+
+  (relation :mixedfarm-isco-6330/laborerAssignedToTasks
+    (:from :mixedfarm-isco-6330/HouseholdLaborer)
+    (:to :mixedfarm-isco-6330/FarmTaskRecord)
+    (:foreign-key :mixedfarm-isco-6330/laborerId))
+
+  (relation :mixedfarm-isco-6330/procurementOrderForHerd
+    (:from :mixedfarm-isco-6330/ProcurementOrder)
+    (:to :mixedfarm-isco-6330/LivestockHerd)
+    (:foreign-key :mixedfarm-isco-6330/orderId))
+
+  (relation :mixedfarm-isco-6330/governorDecisionOnRecord
+    (:from :mixedfarm-isco-6330/GovernorDecisionLog)
+    (:to :mixedfarm-isco-6330/FarmTaskRecord)
+    (:foreign-key :mixedfarm-isco-6330/decisionId))
+
+  (action :mixedfarm-isco-6330/log-condition-check-in
+    (:target :mixedfarm-isco-6330/FarmPlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a robot-performed condition-check-in on a farm plot, updating the lastConditionCheck timestamp."))
+
+  (action :mixedfarm-isco-6330/schedule-feeding
+    (:target :mixedfarm-isco-6330/LivestockHerd)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a feeding schedule entry for a livestock herd and updates the lastFeedingRecord timestamp."))
+
+  (action :mixedfarm-isco-6330/assign-laborer-to-task
+    (:target :mixedfarm-isco-6330/FarmTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a household laborer to a farm task record and links the laborer to the task."))
+
+  (action :mixedfarm-isco-6330/record-procurement-order
+    (:target :mixedfarm-isco-6330/ProcurementOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new seeds, feed, or tools procurement order for household coordination."))
+
+  (action :mixedfarm-isco-6330/log-governor-decision
+    (:target :mixedfarm-isco-6330/GovernorDecisionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor approval, rejection, or escalation decision on a farm record."))
+
+)
