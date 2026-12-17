@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmTaskRecord } from './FarmTaskRecord.js';
+import type { Isco6330ConceptNode } from './Isco6330ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FarmPlot {
+export namespace Isco6330CrosswalkEdge {
   export type PropertyKeys =
-    | 'areaHectares'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastConditionCheck'
-    | 'plotId'
-    | 'plotName'
-    | 'soilType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly taskRecords: FarmTaskRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6330ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace FarmPlot {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastConditionCheck'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastConditionCheck: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlotName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly plotName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace FarmPlot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FarmPlot, FarmPlot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6330CrosswalkEdge, Isco6330CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmPlot.Props = keyof FarmPlot.Props,
-  > = $Osdk.Instance<FarmPlot, OPTIONS, K>;
+    K extends keyof Isco6330CrosswalkEdge.Props = keyof Isco6330CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6330CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmPlot.Props = keyof FarmPlot.Props,
+    K extends keyof Isco6330CrosswalkEdge.Props = keyof Isco6330CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FarmPlot extends $ObjectTypeDefinition {
+export interface Isco6330CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FarmPlot';
-  primaryKeyApiName: 'plotId';
+  apiName: 'Isco6330CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FarmPlot.ObjectSet;
-    props: FarmPlot.Props;
-    linksType: FarmPlot.Links;
-    strictProps: FarmPlot.StrictProps;
-    requiredProps: 'plotId';
-    apiName: 'FarmPlot';
-    description: 'A physical plot of land managed by the household for crop cultivation, tracked by the farm-logistics robot.';
-    displayName: 'Farm Plot';
+    objectSet: Isco6330CrosswalkEdge.ObjectSet;
+    props: Isco6330CrosswalkEdge.Props;
+    linksType: Isco6330CrosswalkEdge.Links;
+    strictProps: Isco6330CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6330CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6330 concepts to external registries.';
+    displayName: 'ISCO-6330 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface FarmPlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      taskRecords: $ObjectMetadata.Link<FarmTaskRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6330ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'plotId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface FarmPlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastConditionCheck'
+       *   display name: 'OntologyVerificationState'
        */
-      lastConditionCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      plotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlotName'
+       *   display name: 'TargetConceptCode'
        */
-      plotName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'TargetSchemeCode'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface FarmPlot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FarmPlot';
+    rid: 'ri.Isco6330CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'plotId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FarmPlot = {
+export const Isco6330CrosswalkEdge = {
   type: 'object',
-  apiName: 'FarmPlot',
+  apiName: 'Isco6330CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'plotId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FarmPlot',
+    rid: 'ri.Isco6330CrosswalkEdge',
   },
-} satisfies FarmPlot & { internalDoNotUseMetadata: { rid: string } } as FarmPlot;
+} satisfies Isco6330CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6330CrosswalkEdge;
